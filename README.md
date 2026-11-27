@@ -4,6 +4,19 @@ A webcam watches a volleyball, detects when it hits the floor, and awards the po
 
 Built at Protohacks 2026. No machine learning: HSV color tracking with OpenCV.
 
+## System Overview
+
+```mermaid
+flowchart LR
+    C[Webcam] --> V["Python + OpenCV<br/>HSV mask, blob detect,<br/>floor and net check"]
+    V --> S["Scoring logic<br/>contact frames, rearm, cooldown"]
+    S -->|"USB serial<br/>S,scoreA,scoreB,team"| A["Arduino UNO"]
+    A --> L[LCD1602]
+    A --> E["Red / Blue LED"]
+    A --> B[Buzzer]
+    A --> F[Servo flag]
+```
+
 ## Demo
 | Enclosure | Tracker window |
 |---|---|
